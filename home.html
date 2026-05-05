@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Home — Luxe Living</title>
+<meta name="description" content="Linen, glass and porcelain pieces for the considered home." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<section class="page-hero" style="background-image:linear-gradient(rgba(241,235,225,.3),rgba(241,235,225,.85)),url('https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1800&q=80')">
+  <h1>Home</h1>
+  <p>Quiet objects for daily ritual — linen, glass and porcelain made by hand.</p>
+</section>
+<section class="section"><div class="product-grid" id="productGrid"></div></section>
+<script src="js/script.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>renderProductGrid("#productGrid","home"));</script>
+</body>
+</html>

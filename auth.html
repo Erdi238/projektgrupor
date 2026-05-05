@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sign In — Luxe Living</title>
+<meta name="description" content="Sign in or create your Luxe Living account for member-only experiences." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<section class="auth-wrap"><div class="auth-card" id="authCard"></div></section>
+<script src="js/script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", ()=>{
+    const card = document.getElementById("authCard");
+    let mode = "signin";
+
+    function render(){
+      const user = Auth.current();
+      if(user){
+        card.innerHTML = `
+          <h1>Welcome</h1>
+          <p class="auth-sub">${user.email}</p>
+          <button class="btn btn-dark full" id="signOutBtn">Sign out</button>
+          <div class="auth-foot"><a href="index.html">Continue shopping</a></div>
+        `;
+        document.getElementById("signOutBtn").addEventListener("click", ()=>{
+          Auth.signout(); toast("Signed out"); render();
+          const link = document.querySelector('.header-actions a[href="auth.html"]');
+          if(link) link.textContent = "♢";
+        });
+        return;
+      }
+
+      card.innerHTML = `
+        <h1>${mode==="signin" ? "Sign in" : "Create account"}</h1>
+        <p class="auth-sub">${mode==="signin" ? "Welcome back to Luxe Living." : "Join for member-only experiences."}</p>
+        <div id="msg"></div>
+        <form id="authForm">
+          <div class="field"><label>Email</label><input type="email" name="email" required autocomplete="email"></div>
+          <div class="field"><label>Password</label><input type="password" name="password" required minlength="6" autocomplete="${mode==="signin"?"current-password":"new-password"}"></div>
+          <button class="btn btn-dark full">${mode==="signin" ? "Sign in" : "Create account"}</button>
+        </form>
+        <div class="auth-foot">
+          ${mode==="signin"
+            ? `New to Luxe Living? <button id="toggle">Create an account</button>`
+            : `Already a member? <button id="toggle">Sign in</button>`}
+        </div>
+      `;
+      document.getElementById("toggle").addEventListener("click", ()=>{ mode = mode==="signin" ? "signup" : "signin"; render(); });
+
+      document.getElementById("authForm").addEventListener("submit", e=>{
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const email = fd.get("email"), password = fd.get("password");
+        const msg = document.getElementById("msg");
+        msg.innerHTML = "";
+        try {
+          if(mode==="signup") Auth.signup(email, password);
+          else Auth.signin(email, password);
+          toast(mode==="signup" ? "Account created" : "Welcome back");
+          const link = document.querySelector('.header-actions a[href="auth.html"]');
+          if(link) link.textContent = "♛";
+          render();
+        } catch(err){
+          msg.innerHTML = `<div class="auth-error">${err.message}</div>`;
+        }
+      });
+    }
+
+    render();
+  });
+</script>
+</body>
+</html>
